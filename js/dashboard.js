@@ -1,6 +1,6 @@
 /* Dashboard: only reachable with a valid session. */
 
-const API_URL = "http://localhost:5055/api/tasks";
+const API_URL = "https://lockedin-sql.onrender.com/api/tasks";
 let user = currentUser();
 
 if (!user) {

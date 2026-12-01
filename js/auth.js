@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5055/api/auth";
+const API_URL = "https://lockedin-sql.onrender.com/api/auth";
 
 let mode = "login";
 
