@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — LockedIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<main class="app">
+  <header class="top">
+    <h1 class="logo"><span class="hl">LOCKED</span><span class="hl alt">IN</span></h1>
+    <div class="who"><span>Signed in as <b id="hello"></b></span><button class="btn ghost" id="logout">Log out</button></div>
+  </header>
+
+  <section class="welcome">
+    <h2><span class="hl">YOUR DASHBOARD</span></h2>
+    <div class="progress tilt">
+      <div class="ptop"><span id="pmsg"></span><b id="pct">0%</b></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat tilt"><b id="sAll">0</b>total</div>
+    <div class="stat tilt"><b id="sOpen">0</b>still cooking</div>
+    <div class="stat tilt"><b id="sDone">0</b>done &amp; dusted</div>
+  </section>
+
+  <form id="taskForm" class="adder card">
+    <input id="tTitle" required maxlength="80" placeholder="What's the move today?">
+    <input id="tDesc" maxlength="200" placeholder="Details (optional)">
+    <select id="tPri" aria-label="Priority"><option value="low">Chill</option><option value="med" selected>Normal</option><option value="high">Urgent</option></select>
+    <button class="btn" type="submit">Add task</button>
+  </form>
+
+  <div class="bar">
+    <input id="search" placeholder="Search your tasks" aria-label="Search">
+    <div class="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="open">Open</button>
+      <button class="chip" data-f="done">Done</button>
+    </div>
+  </div>
+
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>Nothing here yet. Add your first task above and get locked in.</p>
+</main>
+
+<dialog id="editDlg">
+  <form id="editForm" method="dialog" class="card">
+    <h2 class="hl sm">Edit task</h2>
+    <label>Title<input id="eTitle" required maxlength="80"></label>
+    <label>Details<input id="eDesc" maxlength="200"></label>
+    <label>Priority<select id="ePri"><option value="low">Chill</option><option value="med">Normal</option><option value="high">Urgent</option></select></label>
+    <div class="row"><button class="btn ghost" type="button" id="eCancel">Cancel</button><button class="btn" type="submit">Save changes</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
